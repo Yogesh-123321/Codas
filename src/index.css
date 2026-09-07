@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 210 22% 97%;
+  --surface: 0 0% 100%;
+  --surface-2: 212 26% 94%;
+  --edge: 212 18% 72%;
+  --ink: 208 46% 12%;
+  --ink-muted: 209 20% 38%;
+  --ink-faint: 209 14% 55%;
+  --brand: 205 82% 32%;
+  --brand-soft: 205 88% 42%;
+  --brand-ink: 0 0% 100%;
+  --copper: 30 58% 45%;
+  --copper-soft: 30 65% 55%;
+  --ok: 152 55% 30%;
+}
+
+html.dark {
+  --bg: 210 44% 7%;
+  --surface: 212 38% 10%;
+  --surface-2: 212 32% 14%;
+  --edge: 210 28% 55%;
+  --ink: 210 32% 93%;
+  --ink-muted: 212 18% 68%;
+  --ink-faint: 212 14% 50%;
+  /* Green tint, keyed slightly lighter than MS Excel's brand green (~147 55% 29%) */
+  --brand: 147 58% 48%;
+  --brand-soft: 147 62% 60%;
+  --brand-ink: 150 40% 8%;
+  --copper: 32 70% 62%;
+  --copper-soft: 32 75% 72%;
+  --ok: 152 50% 55%;
+}
+
+@layer base {
+  * {
+    @apply border-edge/20;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  ::selection {
+    background: hsl(var(--brand) / 0.22);
+    color: hsl(var(--ink));
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--brand));
+    outline-offset: 2px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .trace-backdrop {
+    background-image: theme("backgroundImage.trace-grid");
+    background-size: theme("backgroundSize.trace");
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 15%, black 35%, transparent 88%);
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 15%, black 35%, transparent 88%);
+  }
+
+  .panel {
+    @apply bg-surface border border-edge/25 shadow-card;
+  }
+
+  .panel-raised {
+    @apply bg-surface border border-edge/25 shadow-card-lg;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.08em] text-brand;
+  }
+
+  .data-label {
+    font-family: theme("fontFamily.mono");
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------------- Custom cursor ---------------- */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.cc-dot,
+.cc-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  border-radius: 9999px;
+  will-change: transform;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.cc-dot {
+  width: 6px;
+  height: 6px;
+  background: hsl(var(--brand));
+}
+
+.cc-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid hsl(var(--brand) / 0.55);
+  transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.cc-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  background: hsl(var(--brand) / 0.08);
+  border-color: hsl(var(--copper) / 0.7);
+}
+
+.cc-ring.is-down {
+  width: 26px;
+  height: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cc-dot, .cc-ring {
+    display: none;
+  }
+}
