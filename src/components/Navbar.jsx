@@ -8,6 +8,7 @@ const links = [
   { href: "#manufacturing", label: "Manufacturing" },
   { href: "#platform", label: "Fibre platform" },
   { href: "#sectors", label: "Sectors" },
+  { href: "#gallery", label: "Gallery" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -39,7 +40,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
           {links.map((l) => (
             <a
               key={l.href}

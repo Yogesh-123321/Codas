@@ -12,6 +12,7 @@ import Workflow from "@/components/sections/Workflow";
 import Sectors from "@/components/sections/Sectors";
 import GnssPrecision from "@/components/sections/GnssPrecision";
 import EventShowcase from "@/components/sections/EventShowcase";
+import Gallery from "@/components/sections/Gallery";
 import Contact from "@/components/sections/Contact";
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
         <Sectors />
         <GnssPrecision />
         <EventShowcase />
+        <Gallery />
         <Contact />
       </main>
       <Footer />
