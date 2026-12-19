@@ -134,5 +134,5 @@ export const companyMeta = {
   founded: "24 Jul 2012",
   address: "Plot No. 162, DSIDC Complex, Okhla Phase-1, New Delhi – 110020",
   email: "corporate@codasin.com",
-  phone: "+91 92668 34544",
+  phone: "+91 9416169848",
 };
